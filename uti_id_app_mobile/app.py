@@ -2,41 +2,54 @@
 import streamlit as st
 import pandas as pd
 from pathlib import Path
+from pathlib import Path
+BASE_DIR = Path(__file__).parent
 
+def asset(rel_path: str) -> str:
+    # Devuelve la ruta absoluta correcta para cualquier archivo dentro del repo
+    return str((BASE_DIR / rel_path).resolve())
 st.set_page_config(page_title="Identificacion (TSI/SIM/CIT/FA/LIA/ORN) - Mobile", layout="centered")
 st.title("🧫 Identificacion de Enterobacterales (version movil)")
 
 def cycler(key, options):
+    import os
     idx = st.session_state.get(key, 0)
     img_path, label = options[idx]
-    st.image(str(img_path), use_column_width=True)
+    if not Path(img_path).is_file():
+        st.error(f"No encuentro la imagen: {img_path}")
+        st.stop()
+    st.image(img_path, use_column_width=True)
     if st.button("Cambiar", key=f"btn_{key}"):
         idx = (idx + 1) % len(options)
     st.session_state[key] = idx
     return idx, label
 
 tsi_opts = [
-    ("img_tsi/TSI_A-A.png", "A/A"),
-    ("img_tsi/TSI_K-A.png", "K/A"),
-    ("img_tsi/TSI_A-AplusH2S.png", "A/A+H2S"),
-    ("img_tsi/TSI_K-AplusH2S.png", "K/A+H2S"),
-    ("img_tsi/TSI_K-K.png", "K/K")
+    (asset("img_tsi/TSI_A-A.png"), "A/A"),
+    (asset("img_tsi/TSI_K-A.png"), "K/A"),
+    (asset("img_tsi/TSI_A-AplusH2S.png"), "A/A+H2S"),
+    (asset("img_tsi/TSI_K-AplusH2S.png"), "K/A+H2S"),
+    (asset("img_tsi/TSI_K-K.png"), "K/K")
 ]
+
 sim_opts = [
-    ("img_sim/SIM_NEG.png", "-/-/-"),
-    ("img_sim/SIM_IND+.png", "-/+/ -"),
-    ("img_sim/SIM_H2S+.png", "+/-/-"),
-    ("img_sim/SIM_IND+_H2S+.png", "+/+/ -")
+    (asset("img_sim/SIM_NEG.png"), "-/-/-"),
+    (asset("img_sim/SIM_IND+.png"), "-/+/ -"),      # (luego te muestro mini fix estético)
+    (asset("img_sim/SIM_H2S+.png"), "+/-/-"),
+    (asset("img_sim/SIM_IND+_H2S+.png"), "+/+/ -")
 ]
-cit_opts = [("img_cit/CIT_neg.png","-"), ("img_cit/CIT_pos.png","+")]
-fa_opts = [("img_fa/FA_neg.png","-"), ("img_fa/FA_pos.png","+")]
+
+cit_opts = [(asset("img_cit/CIT_neg.png"),"-"), (asset("img_cit/CIT_pos.png"),"+")]
+fa_opts  = [(asset("img_fa/FA_neg.png"),"-"),  (asset("img_fa/FA_pos.png"),"+")]
+
 lia_opts = [
-    ("img_lia/LIA_POS.png","V"),
-    ("img_lia/LIA_NEG.png","-"),
-    ("img_lia/LIA_H2S.png","N"),
-    ("img_lia/LIA_D-.png","D-")
+    (asset("img_lia/LIA_POS.png"),"V"),
+    (asset("img_lia/LIA_NEG.png"),"-"),
+    (asset("img_lia/LIA_H2S.png"),"N"),
+    (asset("img_lia/LIA_D-.png"),"D-")
 ]
-orn_opts = [("img_orn/ORN_neg.png","-"), ("img_orn/ORN_pos.png","+")]
+
+orn_opts = [(asset("img_orn/ORN_neg.png"),"-"), (asset("img_orn/ORN_pos.png"),"+")]
 
 st.subheader("TSI")
 _, tsi_label = cycler("TSI", tsi_opts)
