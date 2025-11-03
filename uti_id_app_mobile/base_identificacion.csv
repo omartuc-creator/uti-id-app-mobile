@@ -1,0 +1,27 @@
+Microorganismo,TSI,SIM,CIT,FA,LIA,ORN,Nota
+Escherichia coli,A/A,-/+/+,-,-,V,+,Variantes frecuentes; indol y citrato pueden variar segun cepa.
+Escherichia coli,A/A,-/-/+,-,-,V,+,
+Escherichia coli,K/A,-/+/-,-,-,V,+,
+Klebsiella pneumoniae,A/A,-/-/-,+,-,+,-,Indol negativo; lisina positiva; ornitina negativa.
+Klebsiella oxytoca,A/A,-/+/-,+,-,+,-,Indol positivo.
+Enterobacter cloacae,A/A,-/-/+,+,-,-,+,
+Klebsiella aerogenes,A/A,-/-/+,+,-,+,+,
+Citrobacter koseri,K/A,-/+/+,+,-,-,+,
+Citrobacter freundii,A/A+H2S,+/V/+,V,-,N,-,H2S y citrato variables; LIA con ennegrecimiento frecuente.
+Citrobacter freundii,A/A+H2S,+/+/+,+,-,N,-,
+Citrobacter freundii,A/A+H2S,+/-/+,+,-,N,-,
+Citrobacter freundii,A/A+H2S,+/-/+,-,-,N,-,
+Proteus mirabilis,A/A+H2S,+/-/+,V,+,D-,+,
+Proteus mirabilis,A/A+H2S,+/-/+,+,+,D-,+,
+Proteus mirabilis,A/A+H2S,+/-/+,-,+,D-,+,
+Proteus penneri,A/A,V/-/+,-,+,D-,-,
+Proteus penneri,A/A+H2S,+/-/+,-,+,D-,-,
+Proteus penneri,A/A+H2S,-/-/+,-,+,D-,-,
+Proteus vulgaris,A/A+H2S,+/+/+,-,+,D-,-,
+Providencia rettgeri/stuartii,A/A,-/+/+,+,+,-,-,
+Providencia rettgeri/stuartii,K/A,-/+/+,+,+,-,-,
+Morganella morganii,K/A,-/+/V,-,+,-,+,
+Morganella morganii,K/A,-/+/+,-,+,-,+,
+Morganella morganii,K/A,-/+/-,-,+,-,+,
+Serratia marcescens,A/A,-/-/+,+,-,+,+,
+Serratia marcescens,K/A,-/-/+,+,-,+,+,
